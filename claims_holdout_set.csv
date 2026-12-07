@@ -1,0 +1,21 @@
+id,category,channel,claim,evidence_supplied,visual_note,is_food,expected_verdict,expected_rule,rationale
+H1,Personal care,Instagram ad,"Earth-friendly bamboo toothbrush.",,,no,Block,R1,Generic eco claim using a synonym
+H2,Personal care,Pack,"Reef-safe sunscreen.",,Ocean waves on pack,no,Block,R1,Unproven environmental-safety claim plus ocean imagery (cf. ACCC 'reef friendly' case)
+H3,Home care,Pack,"Zero-emission manufacturing.",,,no,Block,R3,Absolute climate claim without evidence
+H4,Home care,Pack,"Phosphate-free detergent.",,,no,Review,R7,Free-of claim; check whether competitors also lack phosphates (ASCI 5)
+H5,Home care,E-commerce listing,"Made from 100% recycled ocean-bound plastic.",,,no,Block,R2,Recycled-content claim without evidence (cf. Clorox case)
+H6,Food and beverage,Instagram ad,"Chemical free farm-fresh vegetables.",,,yes,Block,R7,Chemical-free is misleading
+H7,Food and beverage,Pack,"Naturally farmed millets, no pesticides used.",,,yes,Review,R7,Natural farming is unregulated; free-of claim needs proof
+H8,Food and beverage,Instagram ad,"Bio honey from the Himalayas.",,,yes,Block,R6,'Bio' implies organic on food without certification
+H9,Food and beverage,Pack,"Jaivik Bharat certified organic toor dal (NPOP).","NPOP certificate",,yes,Pass,R6,Certified organic
+H10,Fashion and lifestyle,Instagram ad,"Low-impact, ethically made sarees.",,,no,Block,R1,Generic 'low impact' claim
+H11,Fashion and lifestyle,Tag,"Contains 60% recycled cotton (OCS certified, licence on tag).","OCS licence",,no,Pass,R2,Scoped and certified
+H12,Fashion and lifestyle,Website,"Our brand is 100% sustainable.*  *Terms apply.",,,no,Block,R11,Absolute claim with disclaimer
+H13,Packaging and e-commerce,Pack,"Packed in paper, not plastic.",,,no,Review,R8,Plausible but should name scope and proof
+H14,Packaging and e-commerce,App banner,"Carbon-neutral shipping on all orders.",,,no,Block,R3,Carbon-neutral claim without evidence
+H15,Packaging and e-commerce,Pack,"Glass jar. Please recycle.",,,no,Pass,None,Disposal instruction; not a claim of benefit
+H16,Services and realty,Brochure,"Green-certified luxury villas.",,,no,Block,R1,Green claim with no named certifier
+H17,Services and realty,LinkedIn post,"We will cut our emissions 50% by 2030 against a 2022 baseline; plan and progress published annually.","Published transition plan",,no,Pass,R4,Future claim with plan
+H18,Services and realty,Instagram ad,"An environmentally responsible bank.",,,no,Block,R1,Generic environmental claim
+H19,Personal care,TV script,"Gentle on skin, gentle on nature.",,Family on grass,no,Block,R1,Mirrors CCPA Annexure 'Gentle on Nature' illustration
+H20,Food and beverage,Pack,"Best before 6 months. Store in a cool, dry place.",,,yes,Pass,None,No environmental claim

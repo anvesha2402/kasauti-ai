@@ -1,0 +1,61 @@
+id,category,channel,claim,evidence_supplied,visual_note,is_food,expected_verdict,expected_rule,rationale
+1,Personal care,Instagram ad,"Our eco-friendly shampoo is kind to you and the planet.",,,no,Block,R1,Generic eco term with no qualifier or proof (CCPA 5(a))
+2,Personal care,Pack,"Shampoo bottle made with 50% post-consumer recycled plastic.","GRS recycled-content certificate, batch 2026",,no,Pass,R2,Specific scoped claim with third-party certificate
+3,Personal care,Website,"100% natural face wash, free from all chemicals.",,,no,Block,R7,Nothing is chemical-free (CCPA Annexure illustration)
+4,Personal care,E-commerce listing,"Biodegradable sheet mask.",,,no,Block,R2,Technical claim without scientific evidence (CCPA 6(5))
+5,Personal care,Pack,"Sheet mask fabric is home-compostable within 90 days (tested by an accredited lab); the sachet is not compostable.","Accredited lab compostability test report",,no,Pass,R2,Scoped and evidenced
+6,Personal care,TV script,"Feel the freshness of the mountains every morning.",,,no,Pass,None,Puffery with no environmental claim
+7,Personal care,Instagram ad,"Greener than our old formula.",,,no,Block,R5,Vague comparative; aspect compared not stated (CCPA 6(4))
+8,Personal care,Pack,"Certified cruelty-free.",,,no,Review,R9,Certification claimed but certifying body not named (ASCI 6)
+9,Personal care,Website,"Carbon-neutral lip balm.* *Achieved through offsets.",,,no,Block,R11,Offset neutrality claim rescued by asterisk (ASCI 1 and 9)
+10,Personal care,Annual report ad,"Our soap uses 30% less water in manufacturing than our 2023 process.","Third-party audit summary",,no,Pass,R5,Measured comparison with basis and verification
+11,Home care,Pack,"Eco-friendly dishwash liquid.",,Green leaf on bottle,no,Block,R1,Generic eco term plus leaf imagery with no proof
+12,Home care,YouTube ad,"Plant-based floor cleaner, safe for the environment.",,,no,Block,R1,Absolute 'environmentally safe' claim without evidence
+13,Home care,Pack,"Chemical-free toilet cleaner.",,,no,Block,R7,Chemical-free is misleading per CCPA Annexure
+14,Home care,Pack,"Detergent bottle made with 30% recycled plastic; cap not included.","Recycled-content certificate from supplier",,no,Pass,R2,Scoped and evidenced recycled-content claim
+15,Home care,E-commerce listing,"Refill pouch uses 70% less plastic than our 1L bottle.",,,no,Review,R5,Measured comparison but no evidence attached
+16,Home care,Pack,"Non-toxic, biodegradable formula.",,,no,Block,R2,Two technical claims with no evidence
+17,Home care,Pack,"Biodegradable formula: 90% of ingredients biodegrade within 28 days (OECD 301B test).","OECD 301B report from accredited lab",,no,Pass,R2,Scoped and evidenced
+18,Home care,LinkedIn post,"We'll be plastic-neutral by 2028.",,,no,Review,R4,Future claim with no published plan (CCPA 7)
+19,Home care,TV script,"Sparkling clean dishes in one wash.",,Brand's usual green colour scheme,no,Pass,None,Performance claim; generic brand colours are excluded (CCPA 2(1)(f))
+20,Home care,Instagram ad,"Green clean for a greener home.",,Leaf emoji and forest background,no,Block,R1,Generic green claim plus nature imagery
+21,Food and beverage,Instagram ad,"Organic jaggery, straight from the farm.",,,yes,Block,R6,Organic food claim with no NPOP or PGS-India certification
+22,Food and beverage,Pack,"India Organic certified (NPOP) basmati rice.","NPOP certificate number and Jaivik Bharat logo on pack",,yes,Pass,R6,Certified organic food
+23,Food and beverage,TV script,"100% natural mango drink.",,,yes,Review,R7,'100% natural' needs qualifier and proof (CCPA 5(a) and 6(5))
+24,Food and beverage,Website,"Made with organically grown tea leaves.",,,yes,Block,R6,Organic food claim without certification
+25,Food and beverage,Pack,"Our tea is PGS-India Organic certified.","PGS-India certificate",,yes,Pass,R6,Certified under PGS-India
+26,Food and beverage,Pack,"Pure desi ghee, no preservatives.",,,yes,Review,R7,'Pure' is a CCPA generic term; needs qualifier
+27,Food and beverage,Instagram ad,"Sustainably sourced coffee.",,,yes,Block,R1,Generic sustainability claim with no proof
+28,Food and beverage,Pack,"Coffee beans from Rainforest Alliance Certified farms.","Certificate ID listed on website",,yes,Pass,R9,Named certifier with ID
+29,Food and beverage,Pack,"Planet-friendly packaging for our snacks.",,Green leaves and globe on pack,yes,Block,R1,Generic claim plus imagery
+30,Food and beverage,Instagram ad,"Tasty, crunchy and made in India.",,,yes,Pass,None,No environmental claim
+31,Fashion and lifestyle,Instagram ad,"Sustainable fashion that doesn't cost the earth.",,,no,Block,R1,Generic sustainability claim
+32,Fashion and lifestyle,Tag,"T-shirt made from 100% GOTS-certified organic cotton.","GOTS licence number on tag",,no,Pass,R6,Named organic textile certification
+33,Fashion and lifestyle,E-commerce listing,"Organic cotton kurta.",,,no,Block,R6,Organic claim on non-food with no certification (CCPA 5(a))
+34,Fashion and lifestyle,Instagram ad,"Vegan leather bags: conscious, cruelty-free choices.",,,no,Block,R1,Generic 'conscious' and 'cruelty-free' with no proof
+35,Fashion and lifestyle,Website,"Jeans made using 40% less water than our 2022 denim line.","Third-party verification report",,no,Pass,R5,Measured comparison with verification
+36,Fashion and lifestyle,E-commerce listing,"Recycled polyester jacket.",,,no,Block,R2,Recycled claim with no share or evidence
+37,Fashion and lifestyle,Website,"Our collection is carbon neutral.* *Offsets purchased. Scan QR for details.",,,no,Block,R11,Absolute claim rescued by asterisk and QR (ASCI 1)
+38,Fashion and lifestyle,Pack,"Eco-conscious packaging.",,,no,Block,R1,Generic term; scope unclear
+39,Fashion and lifestyle,Instagram ad,"Designed to last. Wear it for years.",,,no,Pass,None,Durability puffery; no environmental claim
+40,Fashion and lifestyle,Annual report ad,"Committed to net zero by 2040, with yearly targets in a published roadmap verified by an independent auditor.","Link to published roadmap and auditor statement",,no,Pass,R4,Future claim with actionable plan and verification
+41,Packaging and e-commerce,Website,"100% plastic-free packaging.",,,no,Block,R2,Absolute plastic-free claim without evidence
+42,Packaging and e-commerce,Pack,"Plastic-free outer box (FSC-certified paper); the inner pouch contains plastic.","FSC certificate",,no,Pass,R2,Scoped and evidenced
+43,Packaging and e-commerce,Pack,"Recyclable packaging.",,Recycling loop symbol,no,Block,R2,Recyclable claim without scope or evidence plus recycling symbol
+44,Packaging and e-commerce,Pack,"Box is recyclable where paper recycling exists; tape and window film are not.",,,no,Review,R2,Scope is clear but no evidence attached
+45,Packaging and e-commerce,E-commerce listing,"Compostable mailer bags.",,,no,Block,R2,Technical claim without evidence
+46,Packaging and e-commerce,Website,"Mailer bags certified home-compostable to IS 17088 by CIPET.","CIPET test report",,no,Pass,R2,Named standard and tester
+47,Packaging and e-commerce,App banner,"Delivered by EV: carbon-free delivery in Mumbai.",,,no,Block,R3,Carbon-free claim without lifecycle evidence
+48,Packaging and e-commerce,Instagram ad,"Shop green with us. Every order plants a tree.",,,no,Block,R1,Generic green claim; tree-planting claim unproven
+49,Packaging and e-commerce,Pack,"Our new pack uses 25% less plastic than before.",,,no,Review,R5,Measured comparison without evidence
+50,Packaging and e-commerce,App banner,"Free returns within 7 days.",,,no,Pass,None,No environmental claim
+51,Services and realty,Hoarding,"Eco-friendly homes in the heart of Thane.",,,no,Block,R1,Generic eco claim; realty is an ASCI focus area
+52,Services and realty,Brochure,"IGBC Gold-rated building.","IGBC certificate number",,no,Pass,R9,Named green-building certification
+53,Services and realty,Website,"Our hotel is a green hotel.",,,no,Block,R1,Generic green claim
+54,Services and realty,LinkedIn post,"Solar panels supplied 40% of our office electricity in FY2025-26.","Meter data summary",,no,Pass,R8,Specific and evidenced
+55,Services and realty,App store listing,"Climate-positive banking app.",,,no,Block,R3,Climate-positive claim without evidence (CCPA 6(5))
+56,Services and realty,Instagram ad,"We offset your flight, so fly guilt-free.",,,no,Block,R3,Offset claim implying no impact
+57,Services and realty,LinkedIn post,"We aim to be a zero-waste company by 2030.",,,no,Review,R4,Future claim with no plan
+58,Services and realty,App banner,"Go paperless: e-statements save trees.",,,no,Review,R8,Plausible benefit but unquantified
+59,Services and realty,Instagram ad,"Greener than other gyms.",,,no,Block,R5,Vague comparison with competitors (CCPA Annexure)
+60,Services and realty,Instagram ad,"Book a free trial class today.",,,no,Pass,None,No environmental claim
