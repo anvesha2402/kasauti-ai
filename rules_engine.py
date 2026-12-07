@@ -7,7 +7,10 @@ main test set. It is precise on known phrasings but misses synonyms
 import re
 from dataclasses import dataclass, field
 
-from .rulebook import RULES, SEVERITY
+try:
+    from .rulebook import RULES, SEVERITY
+except ImportError:  # files uploaded flat (no kasauti/ folder)
+    from rulebook import RULES, SEVERITY
 
 R1 = [r"eco[- ]?friendly", r"\bgreen(er)?\b", r"sustainabl[ey]", r"planet[- ]friendly", r"good for the planet",
       r"minimal impact", r"kind to (nature|the planet)", r"\bconscious\b", r"eco[- ]conscious", r"cruelty[- ]free",

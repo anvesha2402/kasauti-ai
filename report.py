@@ -1,5 +1,8 @@
 """Audit-trail report for a single check (downloadable Markdown)."""
-from .rulebook import RULES, VERDICT_LABEL
+try:
+    from .rulebook import RULES, VERDICT_LABEL
+except ImportError:  # files uploaded flat (no kasauti/ folder)
+    from rulebook import RULES, VERDICT_LABEL
 
 
 def to_markdown(r) -> str:

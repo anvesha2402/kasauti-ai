@@ -11,8 +11,12 @@ import os
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
-from kasauti.ai_engine import ai_available, provider
-from kasauti.engine import run_check
+try:
+    from kasauti.ai_engine import ai_available, provider
+    from kasauti.engine import run_check
+except ModuleNotFoundError:  # files uploaded flat
+    from ai_engine import ai_available, provider
+    from engine import run_check
 
 LABELS = ["Pass", "Review", "Block"]
 
@@ -54,5 +58,5 @@ if __name__ == "__main__":
     use_ai = (not a.rules_only) and ai_available()
     if not a.rules_only and not use_ai:
         print("No GEMINI_API_KEY or ANTHROPIC_API_KEY set: running rules only.")
-    for p in ("data/claims_test_set.csv", "data/claims_holdout_set.csv"):
-        evaluate(p, use_ai)
+    for p in ("claims_test_set.csv", "claims_holdout_set.csv"):
+        evaluate(os.path.join("data", p) if os.path.exists(os.path.join("data", p)) else p, use_ai)

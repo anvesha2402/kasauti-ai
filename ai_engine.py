@@ -13,7 +13,10 @@ from typing import List, Literal, Optional
 
 from pydantic import BaseModel
 
-from .rulebook import rulebook_text
+try:
+    from .rulebook import rulebook_text
+except ImportError:  # files uploaded flat (no kasauti/ folder)
+    from rulebook import rulebook_text
 
 DEFAULT_MODEL = "claude-opus-5-5"          # Claude (paid API credit)
 DEFAULT_GEMINI_MODEL = "gemini-flash-latest"  # Google Gemini (free tier available)

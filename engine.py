@@ -11,9 +11,18 @@ import re
 from dataclasses import dataclass, field
 from typing import List, Optional
 
-from .ai_engine import ai_available, check_ai, provider
-from .rulebook import RULES, SCORE_BAND, SEVERITY, VERDICT_LABEL
-from .rules_engine import check_rules
+try:
+    from .ai_engine import ai_available, check_ai, provider
+except ImportError:  # files uploaded flat (no kasauti/ folder)
+    from ai_engine import ai_available, check_ai, provider
+try:
+    from .rulebook import RULES, SCORE_BAND, SEVERITY, VERDICT_LABEL
+except ImportError:  # files uploaded flat (no kasauti/ folder)
+    from rulebook import RULES, SCORE_BAND, SEVERITY, VERDICT_LABEL
+try:
+    from .rules_engine import check_rules
+except ImportError:  # files uploaded flat (no kasauti/ folder)
+    from rules_engine import check_rules
 
 
 @dataclass

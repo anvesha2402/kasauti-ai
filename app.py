@@ -17,7 +17,8 @@ import streamlit as st
 
 ROOT = Path(__file__).parent
 
-st.set_page_config(page_title="Kasauti AI · Proof before publish", page_icon=str(ROOT / "assets" / "logo.svg"),
+LOGO_PATH = next((p for p in (ROOT / "assets" / "logo.svg", ROOT / "logo.svg") if p.exists()), None)
+st.set_page_config(page_title="Kasauti AI · Proof before publish", page_icon=str(LOGO_PATH) if LOGO_PATH else "✔️",
                    layout="wide", initial_sidebar_state="expanded")
 
 # Secrets (Streamlit Cloud or .streamlit/secrets.toml) -> environment, before the engine loads.
@@ -28,12 +29,28 @@ try:
 except Exception:
     pass
 
-from kasauti.ai_engine import ai_available, model_name, provider  # noqa: E402
-from kasauti.engine import run_check  # noqa: E402
-from kasauti.report import to_markdown  # noqa: E402
-from kasauti.rulebook import RULES, VERDICT_COLOUR, VERDICT_ICON, VERDICT_LABEL  # noqa: E402
+try:
+    from kasauti.ai_engine import ai_available, model_name, provider
+    from kasauti.engine import run_check
+    from kasauti.report import to_markdown
+    from kasauti.rulebook import RULES, VERDICT_COLOUR, VERDICT_ICON, VERDICT_LABEL
+except ModuleNotFoundError:  # files uploaded flat (no kasauti/ folder)
+    from ai_engine import ai_available, model_name, provider
+    from engine import run_check
+    from report import to_markdown
+    from rulebook import RULES, VERDICT_COLOUR, VERDICT_ICON, VERDICT_LABEL
 
-LOGO_B64 = base64.b64encode((ROOT / "assets" / "logo.svg").read_bytes()).decode()
+
+def find_file(*names):
+    """Works whether files sit in assets/ and data/ folders or all at the top level."""
+    for n in names:
+        p = ROOT / n
+        if p.exists():
+            return p
+    raise FileNotFoundError(names[0])
+
+
+LOGO_B64 = base64.b64encode(find_file("assets/logo.svg", "logo.svg").read_bytes()).decode()
 TERRACOTTA, IVORY, MUSTARD, INDIGO, INK = "#C44E2E", "#F9F6EF", "#E2B441", "#2E3A8C", "#2A1D17"
 SOFT = {"Pass": "#E6F1EA", "Review": "#FDF0DC", "Block": "#F7E3E2"}
 
@@ -90,13 +107,13 @@ h1, h2, h3, h4, .k-h {{ font-family: 'Montserrat', sans-serif !important; color:
 # --------------------------------------------------------------------------- helpers
 @st.cache_data
 def load_samples():
-    df = pd.read_csv(ROOT / "data" / "claims_test_set.csv", dtype=str).fillna("")
+    df = pd.read_csv(find_file("data/claims_test_set.csv", "claims_test_set.csv"), dtype=str).fillna("")
     return df
 
 
 @st.cache_data
 def load_set(name):
-    return pd.read_csv(ROOT / "data" / name, dtype=str).fillna("")
+    return pd.read_csv(find_file(f"data/{name}", name), dtype=str).fillna("")
 
 
 def score_ring(score, verdict, size=150):
